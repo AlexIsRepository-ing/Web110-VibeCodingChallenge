@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STUDYSPACE | Adventure Timer</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+
+    <header class="topbar">
+      <a href="#" class="logo">STUDYSPACE<span>.</span></a>
+      <div class="topbar-tools">
+        <div class="topbar-label">THE ROYAL COURIER GUILD</div>
+        <label class="layout-picker-label" for="layoutPicker">LAYOUT</label>
+        <select id="layoutPicker" class="layout-picker" aria-label="Choose website layout">
+          <option value="classic">Classic</option>
+          <option value="atlas">Questboard</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- ADVENTURE MAP -->
+
+    <section class="adventure-map">
+      <div class="map-heading">
+        <div>
+          <p class="eyebrow">CURRENT QUEST</p>
+          <h2 id="adventureTitle">Deliver Supplies</h2>
+        </div>
+
+        <div class="map-percentage" id="mapPercentage">0%</div>
+      </div>
+
+      <div class="map-track" id="mapTrack">
+        <div class="map-road"></div>
+        <div class="map-progress" id="mapProgress"></div>
+
+        <div class="map-marker start-marker" style="left: 0%">
+          <span class="marker-icon">⌂</span>
+          <span class="marker-label">START</span>
+        </div>
+
+        <div id="checkpointMarkers"></div>
+
+        <div class="map-marker end-marker" style="left: 100%">
+          <span class="marker-icon">⚑</span>
+          <span class="marker-label" id="destinationLabel">MOSSBROOK VILLAGE</span>
+        </div>
+
+        <!-- PIXEL ADVENTURER -->
+
+        <div class="pixel-character" id="character">
+          <img
+            src="assets/EmilyCape.webp"
+            width="64"
+            height="64"
+            alt="Pixel-art Royal Courier Guild adventurer"
+            draggable="false"
+          />
+        </div>
+      </div>
+
+      <div class="map-legend">
+        <span>⌂ Starting point</span>
+        <span>✦ Rest stop</span>
+        <span>⚑ Destination</span>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <div class="page-intro">
+      <p class="eyebrow">FOCUS YOUR MIND, EXPLORE THE WORLD</p>
+      <h1>Ready for an adventure?</h1>
+      <p>Join the courier guild, deliver important parcels, and discover the towns along the way.</p>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="dashboard">
+      <!-- ADVENTURER PROFILE DROPDOWN -->
+
+      <aside class="progress-dropdown">
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-toggle" id="profileToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="profileDetails">
+            <div class="profile-summary">
+              <div class="rank-emblem" id="rankEmblem">✦</div>
+
+              <div class="profile-summary-text">
+                <span class="eyebrow">ADVENTURER PROFILE</span>
+                <strong id="summaryRank">Wanderer</strong>
+                <span id="summaryLevel">Level 1</span>
+              </div>
+
+              <div class="dropdown-arrow">▼</div>
+            </div>
+
+            <div class="summary-xp">
+              <div class="xp-labels">
+                <span id="summaryXP">0 XP</span>
+                <span id="summaryNextXP">100 XP to next level</span>
+              </div>
+
+              <div class="xp-track">
+                <div class="xp-fill" id="summaryXPFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPANDED PROFILE -->
+
+          <div class="profile-details" id="profileDetails" inert>
+            <div class="profile-level">
+              <div class="rank-emblem large" id="largeRankEmblem">✦</div>
+
+              <div>
+                <p class="eyebrow">CURRENT ADVENTURE RANK</p>
+                <h3 id="profileRank">Wanderer</h3>
+                <p id="profileLevel">Level 1 Adventurer</p>
+              </div>
+            </div>
+
+            <div class="profile-xp">
+              <div class="xp-labels">
+                <strong>Experience Points</strong>
+                <span id="profileXP">0 XP</span>
+              </div>
+
+              <div class="xp-track large-track">
+                <div class="xp-fill" id="profileXPFill"></div>
+              </div>
+
+              <p class="xp-caption" id="xpRemaining">
+                100 XP needed for your next level
+              </p>
+            </div>
+
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <span class="eyebrow">TIME STUDIED</span>
+                <strong><span id="focusedMinutes">0</span> min</strong>
+              </div>
+
+              <div class="profile-stat">
+                <span class="eyebrow">QUESTS COMPLETED</span>
+                <strong id="sessionCount">0</strong>
+              </div>
+            </div>
+
+            <div class="rank-list">
+              <p class="eyebrow">ADVENTURER RANKS</p>
+
+              <div class="rank-list-items" id="rankList">
+                <span>✦ Wanderer — Lv. 1</span>
+                <span>✦ Pathfinder — Lv. 3</span>
+                <span>✦ Ranger — Lv. 5</span>
+                <span>✦ Knight — Lv. 8</span>
+                <span>✦ Champion — Lv. 12</span>
+                <span>✦ Hero — Lv. 16</span>
+                <span>✦ Legend — Lv. 20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- TIMER CARD -->
+
+      <section class="timer-card">
+        <div class="quest-label">
+          <span class="quest-icon">✦</span>
+          <span id="questName">Deliver Supplies</span>
+        </div>
+
+        <!-- SESSION SELECTORS -->
+
+        <div class="session-options">
+          <button class="session-button active" data-session="short">
+            <strong>30 MIN</strong>
+            <span>24m focus · 6m rest</span>
+          </button>
+
+          <button class="session-button" data-session="medium">
+            <strong>1 HOUR</strong>
+            <span>48m focus · 12m rest</span>
+          </button>
+
+          <button class="session-button" data-session="long">
+            <strong>2 HOURS</strong>
+            <span>105m focus · 15m rest</span>
+          </button>
+        </div>
+
+        <div class="phase-label" id="phaseLabel">FOCUS SESSION</div>
+
+        <!-- CIRCULAR TIMER -->
+
+        <div class="timer-wrapper">
+          <svg class="timer-ring" viewBox="0 0 300 300">
+            <circle
+              class="timer-ring-background"
+              cx="150"
+              cy="150"
+              r="135"
+            ></circle>
+
+            <circle
+              class="timer-ring-progress"
+              id="timerCircle"
+              cx="150"
+              cy="150"
+              r="135"
+            ></circle>
+          </svg>
+
+          <div class="timer-content">
+            <div class="timer-time" id="timeDisplay">15:00</div>
+            <div class="timer-status" id="timerStatus">Ready when you are</div>
+          </div>
+        </div>
+
+        <!-- STEP INDICATORS -->
+
+        <div class="step-indicators" id="stepIndicators"></div>
+
+        <!-- CONTROLS -->
+
+        <div class="timer-controls">
+          <button class="primary-button" id="startButton">
+            Start Adventure
+          </button>
+
+          <button class="secondary-button" id="resetButton">Reset</button>
+        </div>
+
+        <!-- BREAK CHOICE PANEL -->
+
+        <div class="choice-panel" id="choicePanel" hidden>
+          <p class="eyebrow">COURIER ROUTE PLANNING</p>
+
+          <h3>Which town should receive the parcel?</h3>
+
+          <p>
+            Two destinations have requested a delivery. Choose where the courier should travel next.
+          </p>
+
+          <div class="choice-buttons"></div>
+        </div>
+
+        <!-- QUESTBOARD PLACEHOLDER: shown whenever no destination choice is active -->
+        <div class="choice-placeholder" id="choicePlaceholder">
+          <span class="placeholder-icon">✦</span>
+          <p class="eyebrow">A NOTE FROM THE GUILD</p>
+          <h3>Your journey may hold a few surprises.</h3>
+          <p>
+            You may have to make some choices along your quest.
+            When the time comes, they’ll appear here.
+          </p>
+        </div>
+
+        <!-- BREAK NOTICE -->
+
+        <div class="break-notice" id="breakNotice" hidden>
+          <strong>Time for a rest!</strong>
+          <p>Take a moment to recharge before continuing your journey.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- PIXEL ART LANDSCAPE -->
+
+    <section class="world-scene" id="worldScene" aria-label="Pixel art courier world landscape">
+      <div class="scene-sky">
+        <div class="scene-sun"></div>
+        <div class="scene-cloud cloud-one"></div>
+        <div class="scene-cloud cloud-two"></div>
+      </div>
+
+      <div class="scene-mountains"></div>
+      <div class="scene-far-hills"></div>
+
+      <div class="scene-castle">
+        <div class="castle-tower"></div>
+        <div class="castle-wall"></div>
+        <div class="castle-roof"></div>
+      </div>
+
+      <div class="scene-cliffs"></div>
+
+      <div class="scene-crystals" aria-hidden="true">
+        <span class="crystal crystal-one"></span>
+        <span class="crystal crystal-two"></span>
+        <span class="crystal crystal-three"></span>
+      </div>
+
+      <div class="scene-trees">
+        <span class="tree tree-one"></span>
+        <span class="tree tree-two"></span>
+        <span class="tree tree-three"></span>
+        <span class="tree tree-four"></span>
+        <span class="tree tree-five"></span>
+      </div>
+
+      <div class="scene-path"></div>
+      <div class="scene-foreground"></div>
+
+      <div class="scene-caption"><span>✦</span> <span id="sceneCaption">THE COURIER'S WORLD</span></div>
+    </section>
+
+    <!-- COMPLETION POPUP -->
+
+    <div class="completion-overlay" id="completionOverlay" hidden>
+      <div class="completion-popup">
+        <div class="completion-icon">✦</div>
+
+        <p class="eyebrow">QUEST COMPLETE</p>
+
+        <h2>Adventure complete!</h2>
+
+        <p id="completionMessage">
+          You've successfully completed your adventure.
+        </p>
+
+        <button class="primary-button" id="closeCompletion">Continue</button>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
